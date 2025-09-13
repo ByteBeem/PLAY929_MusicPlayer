@@ -1,0 +1,232 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:PLAY929.ViewModels"
+             x:Class="PLAY929.Views.HomePage"
+             xmlns:models="clr-namespace:PLAY929.Models"
+             x:DataType="vm:HomePageViewModel"
+             x:Name="Root">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PrimaryBlue" Color="#FF1E3A8A"/>
+        <SolidColorBrush x:Key="AccentBlue" Color="#FF2196F3"/>
+        <SolidColorBrush x:Key="ContentBackground" Color="#FFF5F5F5"/>
+        <DropShadowEffect x:Key="Shadow" Color="#22000000" BlurRadius="15" Opacity="0.3"/>
+        <LinearGradientBrush x:Key="ButtonGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF2196F3" Offset="0"/>
+            <GradientStop Color="#FF1E88E5" Offset="1"/>
+        </LinearGradientBrush>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <!-- Navbar -->
+        <Style Selector="Border.navbar">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Effect" Value="{StaticResource Shadow}"/>
+        </Style>
+
+        <!-- Sidebar buttons -->
+        <Style Selector="Button.sidebar-button">
+            <Setter Property="Background" Value="{StaticResource ButtonGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.18"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.sidebar-button:pointerover">
+            <Setter Property="RenderTransform">
+                <ScaleTransform ScaleX="1.03" ScaleY="1.03"/>
+            </Setter>
+            <Setter Property="Effect" Value="{StaticResource Shadow}"/>
+        </Style>
+        <Style Selector="Button.sidebar-button:pressed">
+            <Setter Property="RenderTransform">
+                <ScaleTransform ScaleX="0.98" ScaleY="0.98"/>
+            </Setter>
+        </Style>
+
+        <!-- Play button -->
+        <Style Selector="Button.play-button">
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Background" Value="{StaticResource ButtonGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Effect" Value="{StaticResource Shadow}"/>
+        </Style>
+        <Style Selector="Button.play-button:pointerover">
+            <Setter Property="RenderTransform">
+                <ScaleTransform ScaleX="1.06" ScaleY="1.06"/>
+            </Setter>
+        </Style>
+
+        <!-- Search TextBox -->
+        <Style Selector="TextBox.search-box">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="MinWidth" Value="220"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Watermark" Value="Search tracks, artists, albums..."/>
+            <Setter Property="Effect" Value="{StaticResource Shadow}"/>
+        </Style>
+        <Style Selector="TextBox.search-box:focus">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBlue}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <!-- Main content area -->
+        <Style Selector="Border.content-area">
+            <Setter Property="Background" Value="{StaticResource ContentBackground}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect" Value="{StaticResource Shadow}"/>
+        </Style>
+
+        <!-- Loading ProgressBar style -->
+        <Style Selector="ProgressBar.loading">
+            <Setter Property="Height" Value="10"/>
+            <Setter Property="Background" Value="#FFE0E0E0"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBlue}"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+
+        <!-- Track item hover -->
+        <Style Selector="Border.track-item">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="2"/>
+        </Style>
+        <Style Selector="Border.track-item:pointerover">
+            <Setter Property="Background" Value="#FFF8FBFF"/>
+            <Setter Property="Effect" Value="{StaticResource Shadow}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/> <!-- Navbar -->
+            <RowDefinition Height="*"/>  <!-- Body -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/> <!-- Sidebar -->
+            <ColumnDefinition Width="*"/>   <!-- Main content -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Navbar -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Classes="navbar">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="220"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- App title / logo area -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                    <TextBlock Text="PLAY929" FontWeight="Bold" FontSize="18" Foreground="{StaticResource PrimaryBlue}"/>
+                </StackPanel>
+
+                <!-- Search centered -->
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBox Classes="search-box" Width="420" HorizontalAlignment="Center" Text="{Binding SearchText, Mode=TwoWay}" />
+                </StackPanel>
+
+                <!-- Right side actions -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="12" Margin="12,0">
+                    <!-- Placeholder for future actions -->
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Sidebar -->
+        <Border Grid.Row="1" Grid.Column="0" Background="White" Padding="20">
+            <StackPanel Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Top">
+                <Button Content="Local" Classes="sidebar-button" Command="{Binding SelectLocalCommand}" Width="160"/>
+                <Button Content="Online" Classes="sidebar-button" Command="{Binding SelectOnlineCommand}" Width="160"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main content -->
+        <Border Grid.Row="1" Grid.Column="1" Margin="15" Classes="content-area">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Header text -->
+                    <RowDefinition Height="Auto"/> <!-- Loading bar -->
+                    <RowDefinition Height="*"/>    <!-- Track list -->
+                </Grid.RowDefinitions>
+
+                <!-- Header / Info -->
+                <StackPanel Orientation="Horizontal" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Stretch">
+                    <TextBlock Text="{Binding MainContentText}" FontSize="16" Foreground="#FF555555" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="8,0"/>
+                </StackPanel>
+
+                <!-- Loading ProgressBar -->
+                <ProgressBar Grid.Row="1" Classes="loading"
+                             Minimum="0" Maximum="100"
+                             IsVisible="{Binding IsLoading}"
+                             Value="{Binding LoadingProgress}" Margin="0,12,0,8"/>
+
+                <!-- Track list with virtualization -->
+<ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+    <ListBox ItemsSource="{Binding LocalTracks}">
+        <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+                <!-- Virtualized panel -->
+                <VirtualizingStackPanel Orientation="Vertical" />
+            </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+
+        <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="models:Track">
+                <Border Classes="track-item">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Album art -->
+                        <Border Width="56" Height="56" CornerRadius="6" Background="#FFF0F0F0" VerticalAlignment="Center">
+                            <TextBlock Text="♪" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FF999999"/>
+                        </Border>
+
+                        <!-- Track Info -->
+                        <StackPanel Grid.Column="1" Orientation="Vertical" Margin="12,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="15" Foreground="#FF333333" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Artist}" FontSize="13" Foreground="#FF555555" />
+                            <TextBlock Text="{Binding Album}" FontSize="12" Foreground="#FF999999"/>
+                        </StackPanel>
+
+                       <Button Grid.Column="2" Classes="play-button"
+                            VerticalAlignment="Center" HorizontalAlignment="Right"
+                            Content="▶"
+                           Command="{Binding PlayCommand}"
+                            CommandParameter="{Binding}"
+                            ToolTip.Tip="Play"/>
+
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+</ScrollViewer>
+
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:PLAY929.ViewModels"
+             x:Class="PLAY929.Views.WelcomePage"
+             x:DataType="vm:WelcomePageViewModel">
+
+    <Grid Background="{StaticResource BackgroundGradient}">
+        <StackPanel HorizontalAlignment="Center" 
+                    VerticalAlignment="Center" 
+                    Spacing="20">
+       
+            <Border CornerRadius="100" 
+                    Width="150" 
+                    Height="150" 
+                    Background="#33FFFFFF"
+                    Opacity="1">
+                <Border.RenderTransform>
+                    <ScaleTransform ScaleX="0.8" ScaleY="0.8"/>
+                </Border.RenderTransform>
+
+                <Ellipse Fill="#66FFFFFF"/>
+            </Border>
+
+            <TextBlock Text="Welcome to PLAY929!" 
+                       FontSize="36" 
+                       FontWeight="Bold" 
+                       Foreground="White" 
+                       TextAlignment="Center"/>
+
+            <Button Content="Enter" 
+                    Command="{Binding EnterCommand}" 
+                    Width="150" 
+                    Height="50" 
+                    HorizontalContentAlignment="Center"
+                    Background="#FF2196F3"
+                    Foreground="White"
+                    CornerRadius="25"
+                    FontSize="18"/>
+          
+        </StackPanel>
+    </Grid>
+</UserControl>
